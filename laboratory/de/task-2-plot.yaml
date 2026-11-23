@@ -1,0 +1,526 @@
+dateCreated: 1689064662293
+name: Komplexaufgabe 2 - Analog-Digital-Wandler (Plot-Modul)
+meta:
+  logo: >-
+    https://raw.githubusercontent.com/edrys-labs/lab-tubaf-embedded-systems/main/media/task2-logo.png
+  description: >-
+    Die Studierenden konfigurieren den Analog-Digital-Wandler über direkte
+    Registerzugriffe (avrlibc) und rechnen die Messwerte eines
+    Infrarot-Distanzsensors in Distanzen um. Ein Servomotor schwenkt den Sensor,
+    sodass ein einfacher Scanner entsteht, dessen Messwerte über die serielle
+    Schnittstelle ausgegeben und visualisiert werden.
+  selfAssign: true
+  defaultNumberOfRooms: '2'
+members:
+  teacher: []
+  student: []
+modules:
+  - url: https://edrys-labs.github.io/module-markdown-it/index.html
+    config:
+      content: |-
+        # Komplexaufgabe 2 - Analog-Digital-Wandler
+
+        Liebe Teilnehmerinnen und Teilnehmer,
+
+        die zweite Komplexaufgabe baut auf den Grundlagen der ersten auf und vertieft Ihr Verständnis für die Programmierung eingebetteter Systeme.
+
+        Die Aufgaben werden als Remote-Labor angeboten, da die Laboraufbauten von Aufgabe zu Aufgabe umfangreicher werden. Über den Webzugriff können wir die Aufbauten ressourcenschonend und zeiteffizient einsetzen. Sollte dabei einmal etwas nicht wie erwartet funktionieren, geben Sie uns bitte Bescheid.
+
+        Der Laboraufbau kann jeweils nur von einer Person genutzt werden. Prüfen Sie daher bitte vorher, ob die Station gerade von jemand anderem verwendet wird. Die Station behält immer den zuletzt eingegebenen Code. Hinterlassen Sie Ihren Arbeitsplatz deshalb ordentlich und kopieren Sie vor dem Verlassen den Originalcode zurück in den Editor.
+
+        Raum 1 erläutert die Fragestellungen und Lernziele der Aufgabe. In Raum 2 folgt eine Simulatorübung zur Fehlerbehebung. Die praktische Umsetzung am Laboraufbau erfolgt auf der „Station“.
+
+        Die Aufgabe ist so konzipiert, dass Sie die Lösung selbstständig erarbeiten können. Wenn Sie dennoch Fragen haben, wenden Sie sich gern an das Betreuungsteam.
+
+        Ein kurzes Video-Tutorial zur Verwendung von Edrys:
+
+        <video
+        controls
+        src="https://github.com/edrys-labs/lab-tubaf-embedded-systems/raw/refs/heads/main/media/task2-motivation.webm"
+        width="100%">
+        Ihr Browser kann das Video leider nicht einbetten. Sie können es
+        <a href="https://github.com/edrys-labs/lab-tubaf-embedded-systems/raw/refs/heads/main/media/task2-motivation.webm">herunterladen</a>
+        und mit einem Videoplayer Ihrer Wahl ansehen.
+        </video>
+
+        > Ihre Codeänderungen werden auf der Station anonymisiert gespeichert. So können wir typische Schwierigkeiten erkennen und die Lehrveranstaltung gezielt weiterentwickeln. Die Daten lassen keine Rückschlüsse auf Ihre Person oder Ihren Rechner zu. Wenn Sie Fragen dazu haben, sprechen Sie uns gern an.
+
+        Wir freuen uns auf Ihr Feedback und Ihre Anregungen.
+
+        _Ihr CrossLab-Team_
+    studentConfig:
+      content: ''
+    teacherConfig:
+      content: ''
+    stationConfig:
+      content: ''
+    showInCustom: lobby
+    width: full
+    height: huge
+    id: c0b8dd1b-967b-4cd2-b878-74fdbea85280
+  - url: https://edrys-labs.github.io/module-markdown-it/index.html
+    config:
+      content: |-
+        # Aufgabeninhalt
+
+        ## Lernziele
+
+        * Konfiguration und Nutzung des Analog-Digital-Wandlers ohne Arduino-Bibliotheken, über direkte Registerzugriffe (avrlibc)
+        * Umrechnung digitaler Spannungswerte in physikalische Größen (Distanz in cm)
+        * Strukturierte und wiederverwendbare Programmierung durch Auslagern von Codeteilen in Funktionen und in ein eigenes Modul (`adc.h`/`adc.cpp`)
+        * Ansteuerung eines Servomotors zur präzisen Positionierung
+        * Ausgabe und Speicherung der Messergebnisse
+
+        ## Aufgabenstellung
+
+        Entwickeln Sie einen Programmcode, der die folgenden Anforderungen erfüllt:
+
+        * Implementieren Sie eine Funktion `make_scan`, die den Distanzsensor schrittweise von 0° bis 180° schwenkt und bei jedem Schritt die Distanz misst.
+        * Ersetzen Sie die Funktion `analogRead()` durch eine direkte Konfiguration und Nutzung des Analog-Digital-Wandlers (ADC) mit avrlibc.
+        * Lesen Sie die digitalen Spannungswerte ein und rechnen Sie sie in Distanzwerte in cm um.
+        * Strukturieren Sie Ihren Code, indem Sie redundante Codeteile in Funktionen auslagern.
+
+        ## Technische Basis
+
+        Die Umsetzung erfolgt auf einem Arduino Uno mit den folgenden Komponenten:
+
+        | Bauteil                   | Bezeichnung    | Elektrische Verbindung      |
+        | ------------------------- | -------------- | --------------------------- |
+        | Distanzsensor (Infrarot)  | Sharp GP2Y0A02 | 5V, GND, Signal (Pin A0)    |
+        | Servomotor                |                | PWM-Signal (Pin 9), 5V, GND |
+
+        > Der Zeitaufwand für diese Aufgabe beträgt etwa 90 Minuten.
+    studentConfig:
+      content: ''
+    teacherConfig:
+      content: ''
+    stationConfig:
+      content: ''
+    showInCustom: Room 1
+    width: full
+    height: tall
+    id: 824ff9f1-a6dd-4eaa-baef-9c75b512b765
+  - url: https://edrys-labs.github.io/module-markdown-it/index.html
+    config:
+      content: >-
+        # Arduino Layout
+
+
+        ![ArduinoLayout](https://docs.arduino.cc/static/cb2219c4f549dd9a7fe040362b668567/a6d36/Pinout-UNOrev3_latest.png)
+    studentConfig:
+      content: ''
+    teacherConfig:
+      content: ''
+    stationConfig:
+      content: ''
+    showInCustom: Room 1
+    width: half
+    height: tall
+    id: 90dd8a23-81e0-435d-9941-e0b3510eb116
+  - url: https://edrys-labs.github.io/module-markdown-it/index.html
+    config:
+      content: |-
+        # Simulatorübung: Fehlerhafte ADC-Konfiguration
+
+        Der Analog-Digital-Wandler (ADC) des Mikrocontrollers wandelt analoge Spannungen in digitale Werte um, die das restliche System weiterverarbeiten kann. Dies geschieht in einer festen Abfolge aus Konfiguration, Messung und Auswertung. Damit die Messungen zuverlässig funktionieren, muss die richtige Referenzspannung eingestellt, der ADC korrekt initialisiert und das Messergebnis richtig interpretiert werden.
+
+        Wir nehmen an, dass am analogen Pin A0 des Mikrocontrollers ein Potentiometer angeschlossen ist. Der ADC misst die Spannung an diesem Pin, und das Programm gibt die berechneten Werte über die serielle Schnittstelle aus.
+
+        Das Programm ist auf drei Dateien verteilt, die Sie über die Reiter im Editor erreichen: `adc.h` beschreibt die Schnittstelle des ADC-Treibers (`adc_init()` und `adc_read()`), `adc.cpp` setzt sie mit direkten Registerzugriffen um, und `Sketch.ino` nutzt den Treiber, um die Spannung auszugeben. Fehler stecken in `adc.cpp` und in `Sketch.ino`. Ihren korrigierten Treiber verwenden Sie anschließend auf der Station wieder.
+
+        > **Aufgabe**: Das gegebene Programm enthält mehrere Fehler, die Sie beheben sollen. Ziel ist es, mit dem Potentiometer am ADC-Eingang (A0) Spannungen im Bereich von 0 bis 1,1 V zu messen und über die serielle Schnittstelle auszugeben.
+
+        Das Diagramm unter der Schaltung zeigt die Spannung an A0 als Linie und markiert jede Wandlung, die den Kanal A0 misst, mit dem gemessenen Wert. `ADIF` markiert jedes Mal, wenn der ADC das Ende einer Wandlung meldet. Vergleichen Sie vor und nach Ihren Korrekturen: Welcher Kanal wird gemessen, wie oft wird gewandelt, und stimmt die ausgegebene Spannung mit der im Diagramm überein?
+    studentConfig:
+      content: ''
+    teacherConfig:
+      content: ''
+    stationConfig:
+      content: ''
+    showInCustom: Room 2
+    width: half
+    height: tall
+    id: 250131e1-e99d-483f-b504-b30890e1d4ae
+  - url: https://edrys-labs.github.io/module-monaco-editor/
+    config:
+      runCommand: execute
+      language: cpp
+      synchronize: false
+      showLanguageSelector: true
+      file:
+        Sketch.ino: |-
+          #include <util/delay.h>
+          #include "adc.h"
+
+          void setup() {
+              Serial.begin(9600);
+              adc_init();
+          }
+
+          void loop() {
+              uint16_t adc_value = adc_read(8); // Fehler: Kanal 8 ist der interne Temperatursensor, das Potentiometer hängt an A0
+              float voltage = adc_value * (5.0 / 1023.0); // Fehlerhafte Berechnung mit falscher Referenzspannung
+
+              Serial.print("Voltage: ");
+              Serial.print(voltage, 2);
+              Serial.println(" V");
+              _delay_ms(500);
+          }
+        adc.h: |-
+          // Treiber für den Analog-Digital-Wandler (ADC) des ATmega328P
+          #ifndef ADC_H
+          #define ADC_H
+
+          #include <stdint.h>
+
+          // Konfiguriert den ADC: Referenzspannung und Takt
+          void adc_init();
+
+          // Misst die Spannung am Kanal channel (0-7 = A0-A7), Ergebnis 0-1023
+          uint16_t adc_read(uint8_t channel);
+
+          #endif
+        adc.cpp: |-
+          #include <avr/io.h>
+          #include "adc.h"
+
+          void adc_init() {
+              // Fehlerhafte Konfiguration: falsche Referenzspannung
+              ADMUX = (1 << REFS0); // Fehler: REFS0 allein wählt AVCC (5 V), gefordert ist die interne 1,1-V-Referenz
+
+              // Fehlerhafte Prescaler-Einstellung: Taktfrequenz zu hoch
+              ADCSRA = (1 << ADEN) | (1 << ADPS1); // Fehler: Prescaler 4, der ADC-Takt ist zu hoch (empfohlen: 50-200 kHz)
+          }
+
+          uint16_t adc_read(uint8_t channel) {
+              // Fehlerhafte Kanalwahl: Die Maske 0xF8 löscht nur MUX2..0, Kanäle über 7 werden nicht abgefangen
+              ADMUX = (ADMUX & 0xF8) | channel;
+
+              ADCSRA |= (1 << ADSC); 
+              while (!(ADCSRA & (1 << ADIF))); // Wartet auf falsches Flag
+              return ADC; // Liefert ungenaue Werte
+          }
+    studentConfig: ''
+    teacherConfig: ''
+    stationConfig: ''
+    showInCustom: Room 2
+    width: full
+    height: huge
+    id: 11294e87-27f9-4a98-b5cb-bfd24ba7e2eb
+  - url: https://edrys-labs.github.io/module-avr8js/index.html
+    config:
+      modules: |
+        <center>
+          <wokwi-potentiometer pin='A0' label='Potentiometer (A0)'></wokwi-potentiometer>
+        </center>
+        <avr-chart title='ADC: Spannung an A0 und Ende jeder Wandlung' signals='ADC0, ADIF' window='5s'></avr-chart>
+        <div id='simulation-time'></div>
+      execute: execute
+    studentConfig: ''
+    teacherConfig: ''
+    stationConfig: ''
+    showInCustom: Room 2
+    width: half
+    height: huge
+    id: f6c1acc9-1764-4f76-8ce7-2597e0619ca7
+  - url: https://edrys-labs.github.io/module-monaco-editor/
+    config:
+      editorId: ''
+      file:
+        Sketch.ino: |-
+          #include <Servo.h>
+          #include "adc.h"
+
+          const int analogPin = A0;
+          const int servoPin = 9;
+
+          float calculate_dist_cm(float value){
+              // Aufgabe 2: Bilden Sie die digitale Spannungsrepräsentation
+              //            auf einen Abstandswert ab
+              // TODO
+              return value;
+          }
+
+          void make_scan(int start, int end, int step){
+              // Aufgabe 0: Übernehmen Sie Zeile 38 - 48 und 51 - 61
+              //            in eine Funktion
+              // TODO
+              //
+              // Aufgabe 1: Ersetzen Sie analogRead() durch adc_read()
+              //            aus Ihrem ADC-Treiber (adc.cpp)
+          }
+
+          void setup() {
+              pinMode(analogPin, INPUT);
+              pinMode(servoPin, OUTPUT);
+
+              Serial.begin(9600);
+              delay(1000);
+
+              Servo myservo;
+              myservo.attach(servoPin);
+
+              float val_v = 0;
+              float val_cm = 0;
+
+              // Scan right
+              int pos = 0;
+              for (pos = 0; pos <= 180; pos += 1) {
+              myservo.write(pos);
+              delay(15);
+              val_v = analogRead(analogPin);
+              val_cm = calculate_dist_cm(val_v);
+
+              Serial.print("position:");
+              Serial.print(pos);
+              Serial.print(",distance:");
+              Serial.println(val_cm);
+              }
+
+              // Scan left
+              for (pos = 180; pos >= 0; pos -= 1) {
+              myservo.write(pos);
+              delay(15);
+              val_v = analogRead(analogPin);
+              val_cm = calculate_dist_cm(val_v);
+
+              Serial.print("position:");
+              Serial.print(pos);
+              Serial.print(",distance:");
+              Serial.println(val_cm);
+              }
+          }
+
+          void loop(){
+          }
+        adc.h: |-
+          // Treiber für den Analog-Digital-Wandler (ADC) des ATmega328P
+          #ifndef ADC_H
+          #define ADC_H
+
+          #include <stdint.h>
+
+          // Konfiguriert den ADC: Referenzspannung und Takt
+          void adc_init();
+
+          // Misst die Spannung am Kanal channel (0-7 = A0-A7), Ergebnis 0-1023
+          uint16_t adc_read(uint8_t channel);
+
+          #endif
+        adc.cpp: |-
+          // Aufgabe 1: Fügen Sie hier Ihren korrigierten ADC-Treiber aus der
+          //            Simulatorübung (Raum 2) ein und passen Sie die
+          //            Referenzspannung an: Der Distanzsensor liefert bis zu
+          //            2,8 V, die interne 1,1-V-Referenz reicht dafür nicht aus.
+          #include <avr/io.h>
+          #include "adc.h"
+
+          void adc_init() {
+              // TODO
+          }
+
+          uint16_t adc_read(uint8_t channel) {
+              // TODO
+              return 0;
+          }
+      runCommand: execute
+      language: cpp
+      theme: vs-light
+      synchronize: true
+      readOnly: false
+      showLanguageSelector: true
+    showInCustom: station
+    width: full
+    height: medium
+    id: d4acf9c9-5df5-4e3b-8769-c2eaf1d78bec
+  - url: https://edrys-labs.github.io/module-streaming/index.html
+    stationConfig:
+      streamName: Stream 1
+      streamQuality: medium
+      video: true
+      audio: false
+      mirrorX: false
+      mirrorY: false
+      rotate: 0
+      streamMethod: webrtc
+      websocketUrl: ''
+    showInCustom: station
+    width: half
+    height: medium
+    id: 2764bd66-3a33-4624-a6f3-e7e56687064b
+  - url: https://edrys-labs.github.io/module-pyxtermjs/index.html
+    config: ''
+    studentConfig: ''
+    teacherConfig: ''
+    stationConfig:
+      server: http://localhost:5000/pty
+      execute: execute
+      workflow: arduino-avr
+      board: arduino:avr:uno
+      port: /dev/ttyACM1
+      baud: 9600
+      script: |
+        SKETCH=$(basename $FILE .ino)
+        rm -rf $SKETCH && arduino-cli sketch new $SKETCH
+        echo $CODE | base64 --decode > $SKETCH/$SKETCH.ino
+        (cd $SKETCH && $FILES)
+        arduino-cli compile -b $BOARD $SKETCH &&
+          arduino-cli upload -b $BOARD -p $PORT $SKETCH &&
+          serial-plotter.py --emit -t radar -p $PORT -b $BAUD
+      enable:
+        teacher: true
+        student: true
+    showInCustom: station
+    width: half
+    height: medium
+    id: 5499926a-8785-4fd3-bc06-f66ae8f455b1
+  - url: https://edrys-labs.github.io/module-serial-plotter/
+    config: ''
+    studentConfig: ''
+    teacherConfig: ''
+    stationConfig: ''
+    showInCustom: station
+    width: full
+    height: tall
+    id: adf79e31-7374-4566-bf2f-492915de0f4e
+  - url: https://edrys-labs.github.io/module-markdown-it/index.html
+    config:
+      content: |-
+        # Komplexaufgabe 2 - Analog-Digital-Wandler
+
+        > Aufgabe 2 trainiert Ihre Fähigkeiten im Umgang mit dem Analog-Digital-Wandler. Dazu implementieren Sie einen einfachen „Laserscanner“.
+
+        Die vorliegende Arduino-Implementierung zeigt die erwartete Funktionalität: Ein Servomotor schwenkt einen Infrarot-Distanzsensor ([Sharp GP2Y0A02](http://www.pololu.com/file/download/gp2y0a02yk_e.pdf?file_id=0J156)) schrittweise um 180 Grad. Bei jedem Schritt von einem Grad wird eine neue Distanzmessung durchgeführt. Der Distanzsensor ist mit dem Eingang `A0` des Mikrocontrollers verbunden. Der Servomotor wird über ein PWM-Signal an Pin 9 gesteuert; seinen Code müssen Sie nicht anpassen. Die Grafik zeigt die Scans, deren Messwerte allerdings noch nicht in Distanzen umgerechnet sind.
+
+        Der Editor enthält drei Dateien: `Sketch.ino` mit dem Scanner, `adc.h` mit der Schnittstelle des ADC-Treibers aus der Simulatorübung und `adc.cpp`, in die Ihr Treiber gehört. Folgen Sie den Hinweisen im Code und ersetzen Sie die Arduino-Funktionen durch die entsprechenden avrlibc-Befehle:
+
+        0. Verbessern Sie zunächst die Struktur des Codes, indem Sie die redundanten Codeteile in die Funktion `make_scan` auslagern (siehe Zeile 14 in `Sketch.ino`). Deklarieren Sie dafür das Servo-Objekt `myservo` global, damit `make_scan` darauf zugreifen kann.
+        1. Übernehmen Sie Ihren korrigierten ADC-Treiber aus der Simulatorübung (Raum 2) in `adc.cpp` und passen Sie die Referenzspannung an: Der Distanzsensor liefert bis zu 2,8 V, die interne 1,1-V-Referenz reicht dafür nicht aus. Rufen Sie anschließend `adc_init()` in `setup()` auf und ersetzen Sie `analogRead(analogPin)` durch `adc_read()`.
+        2. Rechnen Sie die Spannungswerte in echte Distanzwerte in $cm$ um.
+
+        Die Visualisierung nutzt ein Array mit 180 Einträgen. Dabei wird der Index als Winkel und der gespeicherte Wert als Distanz interpretiert.
+
+        ## Ausgangscode
+
+        **Sketch.ino**
+
+        ``` cpp
+        #include <Servo.h>
+        #include "adc.h"
+
+        const int analogPin = A0;
+        const int servoPin = 9;
+
+        float calculate_dist_cm(float value){
+            // Aufgabe 2: Bilden Sie die digitale Spannungsrepräsentation
+            //            auf einen Abstandswert ab
+            // TODO
+            return value;
+        }
+
+        void make_scan(int start, int end, int step){
+            // Aufgabe 0: Übernehmen Sie Zeile 38 - 48 und 51 - 61
+            //            in eine Funktion
+            // TODO
+            //
+            // Aufgabe 1: Ersetzen Sie analogRead() durch adc_read()
+            //            aus Ihrem ADC-Treiber (adc.cpp)
+        }
+
+        void setup() {
+            pinMode(analogPin, INPUT);
+            pinMode(servoPin, OUTPUT);
+
+            Serial.begin(9600);
+            delay(1000);
+
+            Servo myservo;
+            myservo.attach(servoPin);
+
+            float val_v = 0;
+            float val_cm = 0;
+
+            // Scan right
+            int pos = 0;
+            for (pos = 0; pos <= 180; pos += 1) {
+            myservo.write(pos);
+            delay(15);
+            val_v = analogRead(analogPin);
+            val_cm = calculate_dist_cm(val_v);
+
+            Serial.print("position:");
+            Serial.print(pos);
+            Serial.print(",distance:");
+            Serial.println(val_cm);
+            }
+
+            // Scan left
+            for (pos = 180; pos >= 0; pos -= 1) {
+            myservo.write(pos);
+            delay(15);
+            val_v = analogRead(analogPin);
+            val_cm = calculate_dist_cm(val_v);
+
+            Serial.print("position:");
+            Serial.print(pos);
+            Serial.print(",distance:");
+            Serial.println(val_cm);
+            }
+        }
+
+        void loop(){
+        }
+        ```
+    studentConfig:
+      content: ''
+    teacherConfig:
+      content: ''
+    stationConfig:
+      content: ''
+    showInCustom: station
+    width: half
+    height: tall
+    id: fa2dc629-6bc4-45b1-9ae0-0d43d93e4a5a
+  - url: https://edrys-labs.github.io/module-survey/index.html
+    config: ''
+    studentConfig: ''
+    teacherConfig: ''
+    stationConfig:
+      survey: |-
+        {
+              "title": "Feedback zur Aufgabe",
+              "pages": [
+              {
+                  "name": "page1",
+                  "elements": [
+                  { "type": "rating", "name": "experience", "title": "Wie bewerten Sie diese Aufgabe?", "rateMax": 5 },
+                  { "type": "comment", "name": "suggestions", "title": "Haben Sie Anregungen oder Verbesserungsvorschläge?" }
+                  ]
+              }
+              ]
+          }
+    showInCustom: station
+    width: half
+    height: tall
+    id: a8c173f6-1673-418f-b2c3-7aba6bf4caaf
+  - url: https://edrys-labs.github.io/module-code-logger/
+    config: null
+    studentConfig: ''
+    teacherConfig: ''
+    stationConfig: ''
+    showInCustom: station, station-only
+    width: full
+    height: tall
+    id: 83ed607f-7d2f-4994-9bb4-c1dcae1ec0be
+  - url: https://edrys-labs.github.io/module-station-light-control/index.html
+    config: ''
+    studentConfig: ''
+    teacherConfig: ''
+    stationConfig:
+      lightIp: 192.168.8.145
+    showInCustom: station, station-only
+    width: third
+    height: short
+    id: 91a7b82b-465e-4c07-bbcc-3a6f4c411ba5
+communicationConfig: null
+keepUrlConfig: true

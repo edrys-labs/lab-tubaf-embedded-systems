@@ -76,6 +76,14 @@ https://raw.githubusercontent.com/edrys-labs/lab-tubaf-embedded-systems/main/lab
 
 ![Task 2](media/task-2.png)
 
+**With the plot module**: the same task, but the radar is drawn by
+[module-serial-plotter](https://github.com/edrys-labs/module-serial-plotter) next to the camera stream instead
+of as text in the terminal (`serial-plotter.py --emit`). It sends far less data to the students.
+
+[<img src="https://img.shields.io/badge/%F0%9F%9A%80%20-%20Deploy%20Lab%20-%20light?style=plastic" height="25" />](https://edrys-labs.github.io/?/deploy/https://raw.githubusercontent.com/edrys-labs/lab-tubaf-embedded-systems/main/laboratory/de/task-2-plot.yaml)
+
+https://raw.githubusercontent.com/edrys-labs/lab-tubaf-embedded-systems/main/laboratory/de/task-2-plot.yaml
+
 ## Task 3: Interrupt-Driven Motor Control
 
 Students replace polling with interrupt-based programming to synchronize stepper motor position with LED visualization.
